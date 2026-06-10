@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>PEIN Bass Shaker Kit — Installation Guide</title>
+<style>
+  :root{
+    --ink:#141414;
+    --paper:#ffffff;
+    --rule:#141414;
+    --soft:#6b6b6b;
+    --hair:#dcdcdc;
+    --red:#d5232a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;}}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Noto Sans JP","Noto Sans SC","Helvetica Neue",Arial,sans-serif;
+    background:var(--paper); color:var(--ink);
+    line-height:1.65; font-size:16px;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px 80px;}
+
+  /* ---- language bar ---- */
+  .langbar{
+    position:sticky;top:0;z-index:10;background:var(--paper);
+    border-bottom:2px solid var(--rule);
+    display:flex;align-items:center;gap:8px;
+    padding:10px 18px;max-width:880px;margin:0 auto;
+    overflow-x:auto;white-space:nowrap;
+  }
+  .langbar span.lbl{font-size:11px;letter-spacing:.14em;color:var(--soft);}
+  .langbar button{
+    font:inherit;font-size:13px;font-weight:600;
+    background:none;border:1.5px solid var(--hair);
+    padding:5px 12px;cursor:pointer;color:var(--ink);
+    border-radius:2px;
+  }
+  .langbar button[aria-pressed="true"]{
+    background:var(--ink);color:#fff;border-color:var(--ink);
+  }
+  .langbar button:focus-visible{outline:2px solid var(--red);outline-offset:2px;}
+
+  /* ---- header : technical title block ---- */
+  header{
+    border:2.5px solid var(--rule);
+    margin-top:22px;
+    display:grid;grid-template-columns:1fr auto;
+  }
+  .titleblock{padding:26px 24px;}
+  .brand{font-size:12px;font-weight:700;letter-spacing:.3em;color:var(--red);}
+  h1{font-size:clamp(24px,5vw,36px);font-weight:800;line-height:1.2;margin-top:6px;letter-spacing:-.01em;}
+  .docmeta{
+    border-left:2.5px solid var(--rule);
+    padding:26px 20px;display:flex;flex-direction:column;justify-content:center;gap:4px;
+    font-size:11px;letter-spacing:.08em;color:var(--soft);min-width:130px;
+  }
+  .docmeta b{color:var(--ink);font-size:13px;letter-spacing:.05em;}
+  @media (max-width:560px){
+    header{grid-template-columns:1fr;}
+    .docmeta{border-left:none;border-top:2.5px solid var(--rule);flex-direction:row;gap:18px;padding:12px 24px;}
+  }
+
+  /* ---- sections framed like manual panels ---- */
+  section{
+    border:2.5px solid var(--rule);
+    border-top:none;
+  }
+  .panelhead{
+    display:flex;align-items:baseline;gap:12px;
+    padding:14px 24px;border-bottom:1.5px solid var(--hair);
+  }
+  .panelhead .no{
+    font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--red);
+  }
+  .panelhead h2{font-size:18px;font-weight:800;letter-spacing:-.01em;}
+  .panelbody{padding:20px 24px;}
+  .panelbody p{margin-bottom:12px;}
+  .panelbody p:last-child{margin-bottom:0;}
+
+  ol.steps{list-style:none;counter-reset:s;margin:4px 0 12px;}
+  ol.steps li{
+    counter-increment:s;position:relative;
+    padding:0 0 12px 40px;
+  }
+  ol.steps li::before{
+    content:counter(s);
+    position:absolute;left:0;top:1px;
+    width:26px;height:26px;border:2px solid var(--ink);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:800;
+  }
+  ul.plain{list-style:none;margin:0 0 12px;}
+  ul.plain li{padding:2px 0 2px 20px;position:relative;}
+  ul.plain li::before{content:"–";position:absolute;left:2px;color:var(--soft);}
+
+  .note{
+    border-left:3px solid var(--red);
+    background:#faf7f7;
+    padding:12px 16px;margin:14px 0 4px;
+    font-size:14.5px;
+  }
+  .note b{color:var(--red);letter-spacing:.06em;font-size:12px;display:block;margin-bottom:2px;}
+
+  .chip{
+    display:inline-block;border:1.5px solid var(--ink);
+    padding:2px 10px;font-weight:700;font-size:14px;letter-spacing:.04em;
+    border-radius:2px;background:#fff;
+  }
+
+  figure{margin:0 0 18px;}
+  figure img{width:100%;height:auto;display:block;border:1.5px solid var(--hair);}
+  figcaption{font-size:12.5px;color:var(--soft);padding-top:6px;letter-spacing:.04em;}
+  figure:last-child{margin-bottom:0;}
+
+  details{border:1.5px solid var(--hair);margin-bottom:10px;border-radius:2px;}
+  details:last-child{margin-bottom:0;}
+  summary{
+    cursor:pointer;padding:12px 16px;font-weight:700;font-size:15px;
+    list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;
+  }
+  summary::-webkit-details-marker{display:none;}
+  summary::after{content:"+";font-size:18px;color:var(--soft);flex-shrink:0;}
+  details[open] summary::after{content:"–";}
+  details .a{padding:0 16px 14px;font-size:14.5px;color:#333;}
+  summary:focus-visible{outline:2px solid var(--red);outline-offset:-2px;}
+
+  footer{
+    border:2.5px solid var(--rule);border-top:none;
+    padding:18px 24px;display:flex;flex-wrap:wrap;gap:8px 24px;
+    font-size:13px;color:var(--soft);justify-content:space-between;align-items:center;
+  }
+  footer a{color:var(--ink);font-weight:700;text-decoration:none;border-bottom:1.5px solid var(--red);}
+  footer a:focus-visible{outline:2px solid var(--red);outline-offset:2px;}
+
+  .skel{visibility:hidden;}
+</style>
+</head>
+<body>
+
+<nav class="langbar" aria-label="Language">
+  <span class="lbl">LANG</span>
+  <button data-lang="en" aria-pressed="false">EN</button>
+  <button data-lang="de" aria-pressed="false">DE</button>
+  <button data-lang="ja" aria-pressed="false">日本語</button>
+  <button data-lang="zh" aria-pressed="false">中文</button>
+  <button data-lang="ko" aria-pressed="false">한국어</button>
+</nav>
+
+<div class="wrap skel" id="page">
+
+  <header>
+    <div class="titleblock">
+      <div class="brand">PEIN GEAR MOUNT</div>
+      <h1 data-i18n="title"></h1>
+    </div>
+    <div class="docmeta">
+      <div><b data-i18n="meta_doc"></b></div>
+      <div data-i18n="meta_rev"></div>
+    </div>
+  </header>
+
+  <!-- 1. system overview -->
+  <section>
+    <div class="panelhead"><span class="no">01</span><h2 data-i18n="s1_h"></h2></div>
+    <div class="panelbody">
+      <p data-i18n="s1_p1"></p>
+      <p data-i18n="s1_p2"></p>
+    </div>
+  </section>
+
+  <!-- 2. optical connection -->
+  <section>
+    <div class="panelhead"><span class="no">02</span><h2 data-i18n="s2_h"></h2></div>
+    <div class="panelbody">
+      <p data-i18n="s2_p1"></p>
+      <ol class="steps">
+        <li data-i18n="s2_step1"></li>
+        <li>
+          <span data-i18n="s2_step2"></span>
+          <ul class="plain" style="margin-top:6px;">
+            <li data-i18n="s2_c1"></li>
+            <li data-i18n="s2_c2"></li>
+          </ul>
+        </li>
+      </ol>
+      <div class="note"><b data-i18n="note_lbl"></b><span data-i18n="s2_note"></span></div>
+    </div>
+  </section>
+
+  <!-- 3. bluetooth -->
+  <section>
+    <div class="panelhead"><span class="no">03</span><h2 data-i18n="s3_h"></h2></div>
+    <div class="panelbody">
+      <p data-i18n="s3_p1"></p>
+      <p><span data-i18n="s3_bt"></span> <span class="chip">PEINAMP</span></p>
+    </div>
+  </section>
+
+  <!-- 4. shakers + controls -->
+  <section>
+    <div class="panelhead"><span class="no">04</span><h2 data-i18n="s4_h"></h2></div>
+    <div class="panelbody">
+      <p data-i18n="s4_p1"></p>
+      <p data-i18n="s4_p2"></p>
+    </div>
+  </section>
+
+  <!-- 5. mounting illustrations -->
+  <section>
+    <div class="panelhead"><span class="no">05</span><h2 data-i18n="s5_h"></h2></div>
+    <div class="panelbody">
+      <figure>
+        <img src="images/01_package.png" loading="lazy" alt="" data-alt="alt_pkg">
+        <figcaption data-i18n="cap_pkg"></figcaption>
+      </figure>
+      <figure>
+        <img src="images/02_bracket.png" loading="lazy" alt="" data-alt="alt_bracket">
+        <figcaption data-i18n="cap_bracket"></figcaption>
+      </figure>
+      <figure>
+        <img src="images/03_chair.png" loading="lazy" alt="" data-alt="alt_chair">
+        <figcaption data-i18n="cap_chair"></figcaption>
+      </figure>
+      <figure>
+        <img src="images/04_pipe.png" loading="lazy" alt="" data-alt="alt_pipe">
+        <figcaption data-i18n="cap_pipe"></figcaption>
+      </figure>
+      <figure>
+        <img src="images/05_profile.png" loading="lazy" alt="" data-alt="alt_profile">
+        <figcaption data-i18n="cap_profile"></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 6. FAQ -->
+  <section>
+    <div class="panelhead"><span class="no">06</span><h2 data-i18n="s6_h"></h2></div>
+    <div class="panelbody">
+      <details>
+        <summary data-i18n="q1"></summary>
+        <div class="a" data-i18n="a1"></div>
+      </details>
+      <details>
+        <summary data-i18n="q2"></summary>
+        <div class="a" data-i18n="a2"></div>
+      </details>
+      <details>
+        <summary data-i18n="q3"></summary>
+        <div class="a" data-i18n="a3"></div>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    <span data-i18n="foot_support"></span>
+    <a href="https://peingear.com" rel="noopener">peingear.com</a>
+  </footer>
+
+</div>
+
+<script>
+const I18N = {
+en:{
+  title:"Bass Shaker Kit — Installation Guide",
+  meta_doc:"USER MANUAL", meta_rev:"REV. 2026-06",
+  s1_h:"System overview",
+  s1_p1:"The system consists of a dedicated bass shaker amplifier and a 12V 5A power adapter. The power input supports up to DC 24V.",
+  s1_p2:"The amplifier delivers 100W 2-channel stereo output and features an optical (Toslink) input and Bluetooth.",
+  s2_h:"Connect a source device (optical)",
+  s2_p1:"Connect to a PC, PlayStation, Xbox, TV, home theater, or any device with an optical output.",
+  s2_step1:"Connect the optical splitter to the optical output of your device.",
+  s2_step2:"Connect two optical cables to the splitter:",
+  s2_c1:"Cable 1 → bass shaker amplifier",
+  s2_c2:"Cable 2 → regular speakers with optical input",
+  note_lbl:"NOTE",
+  s2_note:"The bass shaker amplifier produces vibration only. Connect regular speakers with Cable 2 for audible sound.",
+  s3_h:"Bluetooth connection (recommended)",
+  s3_p1:"If your source device supports Bluetooth, pairing is a cleaner option without cables.",
+  s3_bt:"Bluetooth name:",
+  s4_h:"Connect the bass shakers",
+  s4_p1:"The bass shakers are fitted with banana plugs. Connect the two shakers to the L/R speaker outputs on the rear of the amplifier.",
+  s4_p2:"The front panel has FREQ (vibration frequency) and VOLUME (vibration intensity) knobs.",
+  s5_h:"Mounting illustrations",
+  cap_pkg:"FIG. 1 — Package contents",
+  cap_bracket:"FIG. 2 — Bracket assembly",
+  cap_chair:"FIG. 3 — Mounting on a chair",
+  cap_pipe:"FIG. 4 — Mounting on a pipe frame",
+  cap_profile:"FIG. 5 — Mounting on an aluminum profile",
+  alt_pkg:"Line drawing of all package contents",
+  alt_bracket:"Exploded view of the bracket assembly with bolts and nuts",
+  alt_chair:"Bass shaker bracket mounted to the underside of a chair",
+  alt_pipe:"Bass shaker mounted on a pipe with clamps and silicone pad",
+  alt_profile:"Bass shaker mounted on an aluminum profile",
+  s6_h:"FAQ",
+  q1:"I feel vibration but hear no sound.",
+  a1:"This is normal — the bass shaker amplifier outputs vibration only. Connect your regular speakers (or soundbar) to the second output of the optical splitter, or play audio through your TV/monitor speakers.",
+  q2:"The Bluetooth device doesn't appear.",
+  a2:"Make sure the amplifier is powered on, then search for \"PEINAMP\" in your device's Bluetooth menu. If it still doesn't appear, power-cycle the amplifier and try again.",
+  q3:"Which adapter can I use?",
+  a3:"The included adapter is 12V 5A. The amplifier accepts up to DC 24V — never exceed 24V.",
+  foot_support:"Questions? Visit our support page:"
+},
+de:{
+  title:"Bass-Shaker-Kit — Installationsanleitung",
+  meta_doc:"BEDIENUNGSANLEITUNG", meta_rev:"REV. 2026-06",
+  s1_h:"Systemübersicht",
+  s1_p1:"Das System besteht aus einem speziellen Bass-Shaker-Verstärker und einem 12V-5A-Netzteil. Der Stromeingang unterstützt bis zu DC 24V.",
+  s1_p2:"Der Verstärker liefert 100W 2-Kanal-Stereo und verfügt über einen optischen Eingang (Toslink) sowie Bluetooth.",
+  s2_h:"Quellgerät anschließen (optisch)",
+  s2_p1:"Anschluss an PC, PlayStation, Xbox, TV, Heimkino oder andere Geräte mit optischem Ausgang.",
+  s2_step1:"Verbinden Sie den optischen Splitter mit dem optischen Ausgang des Geräts.",
+  s2_step2:"Schließen Sie zwei optische Kabel an den Splitter an:",
+  s2_c1:"Kabel 1 → Bass-Shaker-Verstärker",
+  s2_c2:"Kabel 2 → normale Lautsprecher mit optischem Eingang",
+  note_lbl:"HINWEIS",
+  s2_note:"Der Bass-Shaker-Verstärker erzeugt nur Vibrationen. Schließen Sie normale Lautsprecher über Kabel 2 an, um Ton zu hören.",
+  s3_h:"Bluetooth-Verbindung (empfohlen)",
+  s3_p1:"Wenn Ihr Gerät Bluetooth unterstützt, ist die Kopplung ohne Kabel die sauberste Lösung.",
+  s3_bt:"Bluetooth-Name:",
+  s4_h:"Bass-Shaker anschließen",
+  s4_p1:"Die Bass-Shaker sind mit Bananensteckern ausgestattet. Verbinden Sie die beiden Shaker mit den L/R-Ausgängen auf der Rückseite des Verstärkers.",
+  s4_p2:"Auf der Vorderseite befinden sich die Regler FREQ (Vibrationsfrequenz) und VOLUME (Vibrationsstärke).",
+  s5_h:"Montageabbildungen",
+  cap_pkg:"ABB. 1 — Lieferumfang",
+  cap_bracket:"ABB. 2 — Halterungsmontage",
+  cap_chair:"ABB. 3 — Montage am Stuhl",
+  cap_pipe:"ABB. 4 — Montage am Rohrrahmen",
+  cap_profile:"ABB. 5 — Montage am Aluminiumprofil",
+  alt_pkg:"Strichzeichnung des gesamten Lieferumfangs",
+  alt_bracket:"Explosionszeichnung der Halterung mit Schrauben und Muttern",
+  alt_chair:"Bass-Shaker-Halterung an der Unterseite eines Stuhls montiert",
+  alt_pipe:"Bass-Shaker mit Klemmen und Silikonpad an einem Rohr montiert",
+  alt_profile:"Bass-Shaker an einem Aluminiumprofil montiert",
+  s6_h:"FAQ",
+  q1:"Ich spüre Vibrationen, höre aber keinen Ton.",
+  a1:"Das ist normal — der Bass-Shaker-Verstärker gibt nur Vibrationen aus. Schließen Sie Ihre normalen Lautsprecher (oder Soundbar) an den zweiten Ausgang des optischen Splitters an, oder nutzen Sie die Lautsprecher Ihres TVs/Monitors.",
+  q2:"Das Bluetooth-Gerät wird nicht angezeigt.",
+  a2:"Stellen Sie sicher, dass der Verstärker eingeschaltet ist, und suchen Sie im Bluetooth-Menü Ihres Geräts nach \"PEINAMP\". Falls es weiterhin nicht erscheint, schalten Sie den Verstärker aus und wieder ein.",
+  q3:"Welches Netzteil kann ich verwenden?",
+  a3:"Das mitgelieferte Netzteil hat 12V 5A. Der Verstärker akzeptiert bis zu DC 24V — überschreiten Sie niemals 24V.",
+  foot_support:"Fragen? Besuchen Sie unsere Support-Seite:"
+},
+ja:{
+  title:"ベースシェイカーキット — 取付ガイド",
+  meta_doc:"取扱説明書", meta_rev:"REV. 2026-06",
+  s1_h:"システム構成",
+  s1_p1:"本システムは、ベースシェイカー専用アンプと電源アダプター（12V 5A）で構成されています。電源入力は最大DC 24Vに対応します。",
+  s1_p2:"アンプは100W 2チャンネルステレオ出力、光（Toslink）入力およびBluetooth機能を備えています。",
+  s2_h:"音源機器との接続（光ケーブル）",
+  s2_p1:"光出力端子のあるPC、PlayStation、Xbox、テレビ、ホームシアターなどに接続できます。",
+  s2_step1:"光分配器を音源機器の光出力端子に接続します。",
+  s2_step2:"光ケーブル2本を分配器の両側に接続します：",
+  s2_c1:"ケーブル1 → ベースシェイカー専用アンプへ",
+  s2_c2:"ケーブル2 → 光入力のある通常のスピーカーへ",
+  note_lbl:"注意",
+  s2_note:"ベースシェイカーアンプは振動のみを出力します。音を聞くための通常のスピーカーは、ケーブル2で別途接続してください。",
+  s3_h:"Bluetooth接続（推奨）",
+  s3_p1:"音源機器にBluetooth機能がある場合、ケーブル不要でよりすっきり接続できます。",
+  s3_bt:"Bluetooth名：",
+  s4_h:"ベースシェイカーの接続",
+  s4_p1:"ベースシェイカーにはバナナプラグが装着されています。アンプ背面のL/R出力端子に2台のベースシェイカーをそれぞれ接続します。",
+  s4_p2:"前面にFREQ（振動周波数）とVOLUME（振動強度）の調整ノブがあります。",
+  s5_h:"取付イラスト",
+  cap_pkg:"図1 — 同梱品一覧",
+  cap_bracket:"図2 — ブラケットの組み立て",
+  cap_chair:"図3 — チェアへの取り付け",
+  cap_pipe:"図4 — パイプフレームへの取り付け",
+  cap_profile:"図5 — アルミフレームへの取り付け",
+  alt_pkg:"同梱品全体の線画",
+  alt_bracket:"ボルトとナットを含むブラケットの分解図",
+  alt_chair:"チェア下部に取り付けたベースシェイカーブラケット",
+  alt_pipe:"クランプとシリコンパッドでパイプに取り付けたベースシェイカー",
+  alt_profile:"アルミフレームに取り付けたベースシェイカー",
+  s6_h:"よくある質問",
+  q1:"振動はあるのに音が聞こえません。",
+  a1:"正常な動作です。ベースシェイカーアンプは振動のみを出力します。通常のスピーカー（またはサウンドバー）を光分配器のもう一方の出力に接続するか、テレビ／モニターのスピーカーで音声を再生してください。",
+  q2:"Bluetoothデバイスが表示されません。",
+  a2:"アンプの電源が入っていることを確認し、お使いの機器のBluetoothメニューで「PEINAMP」を検索してください。表示されない場合は、アンプの電源を入れ直してから再度お試しください。",
+  q3:"使用できるアダプターは？",
+  a3:"付属のアダプターは12V 5Aです。アンプは最大DC 24Vまで対応していますが、24Vを超える電源は絶対に使用しないでください。",
+  foot_support:"ご不明な点はサポートページへ："
+},
+zh:{
+  title:"低音震动器套件 — 安装指南",
+  meta_doc:"用户手册", meta_rev:"REV. 2026-06",
+  s1_h:"系统构成",
+  s1_p1:"本系统由低音震动器专用功放和电源适配器（12V 5A）组成。电源输入最高支持DC 24V。",
+  s1_p2:"功放具有100W双声道立体声输出、光纤（Toslink）输入和蓝牙功能。",
+  s2_h:"连接音源设备（光纤）",
+  s2_p1:"可连接带光纤输出端口的电脑、PlayStation、Xbox、电视、家庭影院等设备。",
+  s2_step1:"将光纤分配器连接到音源设备的光纤输出端口。",
+  s2_step2:"将两根光纤线连接到分配器两端：",
+  s2_c1:"线缆1 → 低音震动器专用功放",
+  s2_c2:"线缆2 → 带光纤输入的普通音箱",
+  note_lbl:"注意",
+  s2_note:"低音震动器功放仅输出震动。请用线缆2另行连接普通音箱以收听声音。",
+  s3_h:"蓝牙连接（推荐）",
+  s3_p1:"若音源设备支持蓝牙，无需线缆即可更简洁地连接。",
+  s3_bt:"蓝牙名称：",
+  s4_h:"连接低音震动器",
+  s4_p1:"低音震动器配有香蕉插头。请将两个震动器分别连接到功放背面的左（L）/右（R）输出端子。",
+  s4_p2:"前面板设有FREQ（震动频率）和VOLUME（震动强度）调节旋钮。",
+  s5_h:"安装图示",
+  cap_pkg:"图1 — 包装内容",
+  cap_bracket:"图2 — 支架组装",
+  cap_chair:"图3 — 安装于座椅",
+  cap_pipe:"图4 — 安装于管材框架",
+  cap_profile:"图5 — 安装于铝型材",
+  alt_pkg:"全部包装内容的线稿图",
+  alt_bracket:"含螺栓和螺母的支架分解图",
+  alt_chair:"安装在座椅底部的低音震动器支架",
+  alt_pipe:"用夹具和硅胶垫安装在管材上的低音震动器",
+  alt_profile:"安装在铝型材上的低音震动器",
+  s6_h:"常见问题",
+  q1:"有震动但听不到声音。",
+  a1:"这是正常现象——低音震动器功放仅输出震动。请将普通音箱（或回音壁）连接到光纤分配器的另一个输出端口，或使用电视/显示器的扬声器播放声音。",
+  q2:"找不到蓝牙设备。",
+  a2:"请确认功放已开机，然后在设备的蓝牙菜单中搜索\"PEINAMP\"。如仍未显示，请将功放断电重启后重试。",
+  q3:"可以使用哪种适配器？",
+  a3:"附带的适配器为12V 5A。功放最高支持DC 24V——切勿超过24V。",
+  foot_support:"如有疑问，请访问支持页面："
+},
+ko:{
+  title:"베이스 셰이커 키트 — 설치 가이드",
+  meta_doc:"사용 설명서", meta_rev:"REV. 2026-06",
+  s1_h:"시스템 구성",
+  s1_p1:"본 시스템은 베이스 셰이커 전용 앰프와 전원 어댑터(12V 5A)로 구성됩니다. 전원 입력은 최대 DC 24V까지 지원합니다.",
+  s1_p2:"앰프는 100W 2채널 스테레오 출력, 광(Toslink) 입력과 블루투스 기능을 갖추고 있습니다.",
+  s2_h:"음원 기기 연결 (광케이블)",
+  s2_p1:"광 출력 단자가 있는 PC, 플레이스테이션, Xbox, TV, 홈시어터 등에 연결할 수 있습니다.",
+  s2_step1:"광분배기를 음원 기기의 광 출력 단자에 연결합니다.",
+  s2_step2:"광케이블 2개를 분배기 양쪽에 연결합니다:",
+  s2_c1:"케이블 1 → 베이스 셰이커 전용 앰프에 연결",
+  s2_c2:"케이블 2 → 광 입력이 있는 일반 스피커에 연결",
+  note_lbl:"주의",
+  s2_note:"베이스 셰이커 앰프는 진동만 출력하므로, 소리를 듣기 위한 일반 스피커는 케이블 2로 별도 연결해야 합니다.",
+  s3_h:"블루투스 연결 (권장)",
+  s3_p1:"음원 기기에 블루투스 기능이 있다면 케이블 없이 더 깔끔하게 연결할 수 있습니다.",
+  s3_bt:"블루투스 기기명:",
+  s4_h:"베이스 셰이커 연결",
+  s4_p1:"베이스 셰이커에는 바나나 플러그가 장착되어 있습니다. 앰프 후면의 좌(L)/우(R) 출력 단자에 베이스 셰이커 2개를 각각 연결합니다.",
+  s4_p2:"전면에 FREQ(진동 주파수)와 VOLUME(진동 강도) 조절 노브가 있습니다.",
+  s5_h:"장착 안내 그림",
+  cap_pkg:"그림 1 — 구성품",
+  cap_bracket:"그림 2 — 브라켓 조립",
+  cap_chair:"그림 3 — 의자 장착",
+  cap_pipe:"그림 4 — 파이프 프레임 장착",
+  cap_profile:"그림 5 — 알루미늄 프로파일 장착",
+  alt_pkg:"전체 구성품 선화",
+  alt_bracket:"볼트와 너트가 포함된 브라켓 분해도",
+  alt_chair:"의자 하단에 장착된 베이스 셰이커 브라켓",
+  alt_pipe:"클램프와 실리콘 패드로 파이프에 장착된 베이스 셰이커",
+  alt_profile:"알루미늄 프로파일에 장착된 베이스 셰이커",
+  s6_h:"자주 묻는 질문",
+  q1:"진동은 있는데 소리가 안 들려요.",
+  a1:"정상입니다. 베이스 셰이커 앰프는 진동만 출력합니다. 일반 스피커(또는 사운드바)를 광분배기의 나머지 출력에 연결하거나, TV/모니터 스피커로 소리를 재생하세요.",
+  q2:"블루투스 기기가 검색되지 않아요.",
+  a2:"앰프 전원이 켜져 있는지 확인한 뒤, 기기의 블루투스 메뉴에서 \"PEINAMP\"를 검색하세요. 그래도 보이지 않으면 앰프 전원을 껐다 켠 후 다시 시도하세요.",
+  q3:"어떤 어댑터를 사용할 수 있나요?",
+  a3:"동봉된 어댑터는 12V 5A입니다. 앰프는 최대 DC 24V까지 지원하며, 24V를 초과하는 전원은 절대 사용하지 마세요.",
+  foot_support:"문의사항은 지원 페이지를 방문하세요:"
+}
+};
+
+function setLang(code){
+  const t = I18N[code] || I18N.en;
+  document.documentElement.lang = code;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k = el.getAttribute('data-i18n');
+    if(t[k] !== undefined) el.textContent = t[k];
+  });
+  document.querySelectorAll('img[data-alt]').forEach(img=>{
+    const k = img.getAttribute('data-alt');
+    if(t[k] !== undefined) img.alt = t[k];
+  });
+  document.querySelectorAll('.langbar button').forEach(b=>{
+    b.setAttribute('aria-pressed', String(b.dataset.lang === code));
+  });
+  try{ localStorage.setItem('pein_lang', code); }catch(e){}
+  document.title = t.title + " | PEIN";
+  document.getElementById('page').classList.remove('skel');
+}
+
+function detectLang(){
+  try{
+    const saved = localStorage.getItem('pein_lang');
+    if(saved && I18N[saved]) return saved;
+  }catch(e){}
+  const nav = (navigator.language || 'en').toLowerCase();
+  if(nav.startsWith('ko')) return 'ko';
+  if(nav.startsWith('ja')) return 'ja';
+  if(nav.startsWith('zh')) return 'zh';
+  if(nav.startsWith('de')) return 'de';
+  return 'en';
+}
+
+document.querySelectorAll('.langbar button').forEach(b=>{
+  b.addEventListener('click', ()=>setLang(b.dataset.lang));
+});
+setLang(detectLang());
+</script>
+</body>
+</html>
